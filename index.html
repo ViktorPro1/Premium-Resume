@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Premium Resume — WebStart Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  body { margin: 0; background: #1a1508; font-family: 'Jost', sans-serif; color: #1a1508; }
+  .page { max-width: 860px; margin: 40px auto; background: #fefcf5; box-shadow: 0 12px 64px rgba(0,0,0,0.35); overflow: hidden; }
+
+  /* PAGE 1 */
+  .page1 { min-height: 100vh; display: flex; flex-direction: column; }
+  .gold-top-bar { height: 5px; background: linear-gradient(90deg, #b8860b 0%, #f4c430 40%, #d4a017 70%, #b8860b 100%); }
+  .hero { background: #0f0c04; padding: 56px 60px 44px; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 40px; }
+  .hero-name h1 { font-family: 'Cormorant Garamond', serif; font-size: 52px; font-weight: 700; color: #f8f0d8; line-height: 1.05; margin-bottom: 10px; }
+  .hero-name h1 em { font-style: italic; color: #f4c430; }
+  .hero-name .title { font-size: 12px; letter-spacing: 4px; text-transform: uppercase; color: #a08040; font-weight: 500; margin-bottom: 20px; }
+  .hero-divider { width: 60px; height: 1px; background: #f4c430; margin-bottom: 20px; }
+  .hero-tagline { font-family: 'Cormorant Garamond', serif; font-size: 16px; font-style: italic; color: #c0a870; max-width: 380px; line-height: 1.6; }
+  .hero-contact { text-align: right; }
+  .hero-contact div { font-size: 12.5px; color: #a08040; line-height: 2.1; font-weight: 300; letter-spacing: 0.5px; }
+  .hero-contact div strong { color: #f8f0d8; font-weight: 500; display: block; font-size: 13px; }
+  .gold-stripe { height: 3px; background: linear-gradient(90deg, transparent, #f4c430 30%, #f4c430 70%, transparent); opacity: 0.5; }
+
+  .content { flex: 1; display: grid; grid-template-columns: 1fr 260px; }
+  .main { padding: 44px 52px; }
+  .sidebar { background: #f5f0e4; padding: 44px 28px; border-left: 1px solid #e8dfc8; }
+
+  .section { margin-bottom: 36px; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: 13px; font-weight: 600; letter-spacing: 3.5px; text-transform: uppercase; color: #b8860b; margin-bottom: 22px; display: flex; align-items: center; gap: 12px; }
+  .section-title::before { content: ''; width: 24px; height: 1px; background: #b8860b; }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: #e8dfc8; }
+
+  .exec-item { margin-bottom: 28px; padding-bottom: 28px; border-bottom: 1px solid #f0e8d4; }
+  .exec-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .exec-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px; }
+  .exec-title { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 600; color: #1a1508; }
+  .exec-period { font-size: 11.5px; color: #b8860b; background: #fdf5e0; border: 1px solid #e8d898; padding: 3px 10px; border-radius: 2px; font-weight: 500; white-space: nowrap; }
+  .exec-org { font-size: 13px; color: #7a6030; font-weight: 500; letter-spacing: 0.5px; margin-bottom: 12px; }
+  .exec-achievements { list-style: none; padding: 0; }
+  .exec-achievements li { font-size: 13.5px; color: #3a3020; line-height: 1.7; padding-left: 16px; position: relative; margin-bottom: 6px; }
+  .exec-achievements li::before { content: '—'; position: absolute; left: 0; color: #b8860b; font-size: 12px; }
+
+  .kpi-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 8px; }
+  .kpi-card { background: #0f0c04; color: #f8f0d8; padding: 16px 14px; text-align: center; border-radius: 2px; }
+  .kpi-num { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 700; color: #f4c430; line-height: 1; margin-bottom: 5px; }
+  .kpi-label { font-size: 10.5px; letter-spacing: 1.5px; text-transform: uppercase; color: #a08040; font-weight: 500; }
+
+  .summary-text { font-size: 14px; color: #3a3020; line-height: 1.85; font-weight: 300; }
+  .summary-text strong { color: #1a1508; font-weight: 500; }
+
+  .sidebar-section { margin-bottom: 30px; }
+  .sidebar-title { font-size: 10.5px; letter-spacing: 3px; text-transform: uppercase; color: #b8860b; font-weight: 600; margin-bottom: 14px; }
+  .edu-entry { margin-bottom: 16px; }
+  .edu-degree { font-family: 'Cormorant Garamond', serif; font-size: 15px; font-weight: 600; color: #1a1508; margin-bottom: 2px; }
+  .edu-school { font-size: 12.5px; color: #7a6030; margin-bottom: 1px; }
+  .edu-year { font-size: 11px; color: #a08040; }
+
+  .comp-row { margin-bottom: 12px; }
+  .comp-name { font-size: 13px; color: #1a1508; font-weight: 500; margin-bottom: 5px; display: flex; justify-content: space-between; }
+  .comp-name span { font-size: 11.5px; color: #b8860b; }
+  .comp-bar { background: #e8dfc8; height: 3px; border-radius: 2px; }
+  .comp-fill { height: 3px; border-radius: 2px; background: linear-gradient(90deg, #b8860b, #f4c430); }
+
+  .board-item { font-size: 12.5px; color: #3a3020; padding: 7px 0; border-bottom: 1px solid #ede6d4; line-height: 1.5; }
+  .board-item:last-child { border-bottom: none; }
+  .board-item strong { color: #1a1508; display: block; font-size: 13px; }
+
+  .lang-item { display: flex; justify-content: space-between; font-size: 12.5px; color: #3a3020; padding: 6px 0; border-bottom: 1px solid #ede6d4; }
+  .lang-item:last-child { border-bottom: none; }
+  .lang-level { color: #b8860b; font-weight: 500; }
+
+  .watermark { text-align: center; padding: 14px; font-size: 10.5px; color: #b8a870; letter-spacing: 2px; background: #0f0c04; color: #60501a; }
+  @media print { body { background: #fff; } .page { box-shadow: none; margin: 0; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="page1">
+    <div class="gold-top-bar"></div>
+    <div class="hero">
+      <div class="hero-name">
+        <h1>Ігор<br/><em>Кравченко</em></h1>
+        <div class="title">Chief Executive Officer</div>
+        <div class="hero-divider"></div>
+        <div class="hero-tagline">«Перетворюю стратегічні амбіції на вимірювані результати через ефективне лідерство та інноваційний підхід»</div>
+      </div>
+      <div class="hero-contact">
+        <div><strong>i.kravchenko@executive.ua</strong>Email</div>
+        <div><strong>+38 (044) 300-00-01</strong>Телефон</div>
+        <div><strong>Київ, Україна</strong>Локація</div>
+        <div><strong>linkedin.com/in/ikravchenko</strong>LinkedIn</div>
+      </div>
+    </div>
+    <div class="gold-stripe"></div>
+
+    <div class="content">
+      <div class="main">
+        <div class="section">
+          <div class="section-title">Executive Profile</div>
+          <p class="summary-text">Серійний підприємець та топ-менеджер з <strong>15-річним досвідом</strong> управління компаніями у сфері технологій, фінансів та FMCG. Під моїм керівництвом компанії сумарно залучили <strong>$47M інвестицій</strong> та вийшли на ринки 8 країн. Досвід управління командами від 50 до 800+ співробітників.</p>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Key Metrics</div>
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-num">$47M</div>
+              <div class="kpi-label">Залучено інвестицій</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-num">8</div>
+              <div class="kpi-label">Ринків виходу</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-num">800+</div>
+              <div class="kpi-label">Співробітників</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Career History</div>
+
+          <div class="exec-item">
+            <div class="exec-top">
+              <span class="exec-title">Chief Executive Officer</span>
+              <span class="exec-period">2019 — дотепер</span>
+            </div>
+            <div class="exec-org">NovaTech Holdings, Київ — IT-холдинг, 4 продукти, $28M ARR</div>
+            <ul class="exec-achievements">
+              <li>Збільшив ARR з $4M до $28M за 4 роки (+600%)</li>
+              <li>Залучив Series B раунд на $18M від міжнародних інвесторів</li>
+              <li>Масштабував команду з 45 до 320 осіб, зберігши культуру</li>
+              <li>Здійснив стратегічне поглинання 2 конкурентів</li>
+            </ul>
+          </div>
+
+          <div class="exec-item">
+            <div class="exec-top">
+              <span class="exec-title">Co-founder & COO</span>
+              <span class="exec-period">2015 — 2019</span>
+            </div>
+            <div class="exec-org">FinPilot UA — фінтех-стартап, платіжна платформа</div>
+            <ul class="exec-achievements">
+              <li>Побудував компанію з нуля до $8M в продажах</li>
+              <li>Вийшов на ринки Польщі, Чехії та Румунії</li>
+              <li>Продав компанію стратегічному інвестору у 2019 році</li>
+            </ul>
+          </div>
+
+          <div class="exec-item">
+            <div class="exec-top">
+              <span class="exec-title">General Director</span>
+              <span class="exec-period">2010 — 2015</span>
+            </div>
+            <div class="exec-org">УкрРетейл FMCG, Київ — мережа 120+ магазинів</div>
+            <ul class="exec-achievements">
+              <li>Керував мережею 120 магазинів та командою 850 осіб</li>
+              <li>Зменшив операційні витрати на 22% за 2 роки</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar">
+        <div class="sidebar-section">
+          <div class="sidebar-title">Освіта</div>
+          <div class="edu-entry">
+            <div class="edu-degree">MBA, Strategy</div>
+            <div class="edu-school">INSEAD, Fontainebleau</div>
+            <div class="edu-year">2013 — 2014</div>
+          </div>
+          <div class="edu-entry">
+            <div class="edu-degree">Магістр, Фінанси</div>
+            <div class="edu-school">КНУ ім. Шевченка</div>
+            <div class="edu-year">2004 — 2009</div>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-title">Компетенції</div>
+          <div class="comp-row">
+            <div class="comp-name">Strategic Leadership <span>Expert</span></div>
+            <div class="comp-bar"><div class="comp-fill" style="width:97%"></div></div>
+          </div>
+          <div class="comp-row">
+            <div class="comp-name">M&A / Fundraising <span>Expert</span></div>
+            <div class="comp-bar"><div class="comp-fill" style="width:93%"></div></div>
+          </div>
+          <div class="comp-row">
+            <div class="comp-name">P&L Management <span>Expert</span></div>
+            <div class="comp-bar"><div class="comp-fill" style="width:95%"></div></div>
+          </div>
+          <div class="comp-row">
+            <div class="comp-name">Board Relations <span>Advanced</span></div>
+            <div class="comp-bar"><div class="comp-fill" style="width:88%"></div></div>
+          </div>
+          <div class="comp-row">
+            <div class="comp-name">Digital Transformation <span>Advanced</span></div>
+            <div class="comp-bar"><div class="comp-fill" style="width:85%"></div></div>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-title">Рада директорів</div>
+          <div class="board-item"><strong>EduTech Accelerator</strong>Незалежний директор, 2022 — дотепер</div>
+          <div class="board-item"><strong>Ukrainian Startup Fund</strong>Advisor, 2020 — дотепер</div>
+          <div class="board-item"><strong>EIT Digital Alumni</strong>Mentor, 2019 — дотепер</div>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-title">Мови</div>
+          <div class="lang-item"><span>Українська</span><span class="lang-level">Рідна</span></div>
+          <div class="lang-item"><span>Англійська</span><span class="lang-level">C2 Mastery</span></div>
+          <div class="lang-item"><span>Французька</span><span class="lang-level">B2</span></div>
+          <div class="lang-item"><span>Польська</span><span class="lang-level">B1</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="watermark">WEBSTART STUDIO — premium resume templates</div>
+</div>
+</body>
+</html>
